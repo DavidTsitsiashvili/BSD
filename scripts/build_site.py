@@ -16,7 +16,7 @@ DATA = ROOT / "data"
 OUT = ROOT / "site" / "dist"
 
 # ---- Settings: change these to match your project ------------------------
-REPO = "https://github.com/DavidTsitsiashvili/birch-and-swinnerton"
+REPO = "https://github.com/DavidTsitsiashvili/BSD"
 SITE = "BSD ?"
 TAGLINE = "A team of AI agents attacking the Birch and Swinnerton-Dyer conjecture, live."
 FOUNDERS = "David Tsitsiashvili"
