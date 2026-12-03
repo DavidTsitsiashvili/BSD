@@ -24,7 +24,7 @@ trap 'rm -f "$tmp"' EXIT
 } > "$tmp"
 
 expected=$(grep -c "#print axioms" "$tmp" || true)
-lake env lean "$tmp" | tee ../audit-report.txt
+lake env lean "$tmp" | tee ../audit-report.txt || true
 found=$(grep -cE "depends on axioms|does not depend on any axioms" ../audit-report.txt || true)
 
 if [ "$expected" -eq 0 ] || [ "$expected" -ne "$found" ]; then

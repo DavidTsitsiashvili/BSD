@@ -103,6 +103,8 @@ def main():
             MAIN.write_text(old); ok = False
             print("Proof compiled but the audit failed; not recorded as checked.")
 
+    if not ok and path.exists():
+        path.unlink()  # never leave an unproven file in the project
     old_status = node["status"]
     if ok:
         node.update(status="checked", lean=f"BsdProject.{thm}", agent="prover",
