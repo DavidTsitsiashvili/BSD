@@ -1,1 +1,1 @@
-# Birch and Swinnerton-Dyer live
+BSD live
