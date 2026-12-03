@@ -12,7 +12,10 @@ if grep -rnE "^\s*axiom\s" BsdProject BsdProject.lean; then
 fi
 
 echo "== Building =="
-lake build
+if ! lake build > ../build.log 2>&1; then
+  grep -E "error" ../build.log | head -20; echo "FAIL: build failed (full log: build.log)"; exit 1
+fi
+echo "Build OK"
 
 echo "== Axioms used by each theorem =="
 tmp=".audit_tmp.lean"
